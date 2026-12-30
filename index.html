@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Palstasocial</title>
+<style>
+:root{--brand:#c92a70;color-scheme:dark;--bg:#0b0d10;--panel:#14161b;--ink:#f8f5f7;--muted:#aca6ac;--line:#2e2930;--soft:#211c23;--accent:#ff4f9a}
+[data-theme=light]{color-scheme:light;--bg:#f6f6fa;--panel:#fff;--ink:#20202a;--muted:#686673;--line:#e2e0e9;--soft:#f0eef4;--accent:#c92a70}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}button{background:var(--soft);border:0;border-radius:10px;padding:7px 12px;cursor:pointer;min-height:38px}
+input,select,textarea{width:100%;min-width:0;padding:10px;margin:5px 0;background:var(--soft);border:1px solid var(--line);border-radius:10px;font-size:16px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}a{color:var(--accent)}label{display:block;font-weight:600}
+.shell{display:grid;grid-template-columns:220px minmax(0,600px);justify-content:center;gap:28px;padding:0 16px}
+nav{position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:5px;padding:20px 0;overflow:auto}
+.logo{display:flex;align-items:center;gap:9px;font:italic 800 24px Georgia,serif;margin:0 0 18px;white-space:nowrap}.logo svg{width:44px;height:44px;flex:none;padding:7px;border-radius:15px;background:linear-gradient(145deg,#315b9b,#4b9cff);fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.top{display:none}nav button{background:none;text-align:left;display:flex;gap:12px}nav .on,.on{background:var(--soft);color:var(--accent);font-weight:700}
+main{padding:20px 0 80px;min-width:0}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+h1,h2{margin:0 0 12px;font-size:21px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}.grow{flex:1;min-width:0}.muted{color:var(--muted);font-size:13px}
+.primary{background:var(--brand);color:#fff;font-weight:700}.av{width:42px;height:42px;flex:none;border-radius:50%;background:var(--soft);border:2px solid var(--accent);display:grid;place-items:center;overflow:hidden;font-weight:700}.av img{width:100%;height:100%;object-fit:cover}
+.big{width:88px;height:88px;font-size:32px}.stories{display:flex;gap:10px;overflow-x:auto;padding:4px 0 14px}.stories button{background:none;flex:0 0 76px;display:grid;justify-items:center;font-size:12px;align-content:start}
+.media{display:block;width:100%;max-height:70dvh;object-fit:contain;background:#000;border-radius:10px}
+form.inline{display:flex;gap:8px;align-items:center}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.grid button{aspect-ratio:1;padding:0;overflow:hidden}.grid img,.grid video{width:100%;height:100%;object-fit:cover}
+.msgs{height:45dvh;overflow:auto;display:flex;flex-direction:column;gap:6px}.bubble{background:var(--soft);padding:8px 12px;border-radius:14px;max-width:80%;align-self:flex-start}.mine{align-self:flex-end;background:var(--brand);color:#fff}
+.modal{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:12px;z-index:5}.modal>div{width:min(500px,100%);max-height:90dvh;overflow:auto}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;z-index:9;width:max-content;max-width:90vw}#toast:empty{display:none}
+.auth nav{display:none}.auth .shell{grid-template-columns:minmax(0,420px)}
+@media(max-width:760px){.shell{display:block;padding:0 8px}nav{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;background:var(--panel);border-top:1px solid var(--line);padding:5px 4px calc(5px + env(safe-area-inset-bottom));z-index:3;gap:0}
+nav .logo,nav button span{display:none}.top{display:flex;margin:0;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}.auth .top{display:none}nav button{flex:1;justify-content:center;padding:7px 0;min-width:0}main{padding:12px 0 90px}}
+.bar,.pill,.mine-story{display:none}.mine-story{position:relative}
+@media(max-width:760px){
+:root:not([data-theme=light]){--bg:#0c0f14}
+.shell{padding:0}main{padding:0 0 calc(86px + env(safe-area-inset-bottom))}
+.top,nav .side{display:none}
+.bar{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;position:sticky;top:0;z-index:2;background:var(--bg);padding:calc(6px + env(safe-area-inset-top)) 8px 6px}
+.bar button{background:none;font-size:34px;padding:0;height:48px}.bar .logo{margin:0;justify-content:center;font-size:25px}.bar .logo svg{width:32px;height:32px;padding:5px;border-radius:10px}.auth .bar{display:none}
+nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border:1px solid var(--line);border-radius:32px;padding:4px;background:var(--panel);box-shadow:0 6px 24px #0007}
+nav .pill{display:flex;justify-content:center;align-items:center;flex:1;height:46px;min-height:46px;border-radius:26px;padding:0;color:var(--ink);background:none}
+nav .pill.on{background:var(--soft)}nav .pill svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+nav .pill.on .home{fill:currentColor}nav .pill .av{width:30px;height:30px;border-width:1px}
+.stories{padding:12px 12px 14px;margin:0}.stories>button{flex-basis:96px;font-size:14px}.stories .av{width:86px;height:86px;font-size:32px}
+.mine-story{display:grid;justify-items:center;flex:0 0 96px;font-size:14px}.mine-story>button{background:none;padding:0}.mine-story .plus{position:absolute;top:56px;right:4px;width:34px;height:34px;min-height:0;border-radius:50%;background:#fff;color:#000;border:3px solid var(--bg);font-size:22px;line-height:1}
+.stories .add{display:none}.stories .own{display:none}
+article.card{border-width:1px 0;border-radius:0;padding:10px 0;margin:0 0 10px}article.card>*:not(.media){padding-left:14px;padding-right:14px}
+form.inline button{flex:none;white-space:nowrap}.stories+.row{padding:0 12px}article.full{position:relative;padding-top:0}article.full .media{border-radius:0;max-height:78dvh;min-height:55dvh;object-fit:cover}
+article.full>.head{position:absolute;top:0;left:0;right:0;margin:0;padding-top:10px;padding-bottom:28px;z-index:1;color:#fff;background:linear-gradient(#000a,#0000);text-shadow:0 1px 3px #000}article.full>.head button{background:none;color:#fff}article.full>.head .muted{color:#fff}
+}
+
+body{font-family:ui-rounded,"Nunito",system-ui,sans-serif}
+button{border-radius:999px;font-weight:650;transition:transform .12s,filter .12s}button:hover{filter:brightness(1.12)}button:active{transform:scale(.94)}
+input,select,textarea{border-radius:16px}.card{border-radius:24px}h1,h2{font-weight:850;letter-spacing:-.5px}
+.primary{background:linear-gradient(120deg,var(--brand),#6d3fd9)}
+.stories .av,.big{border:3px solid transparent;background:linear-gradient(var(--soft),var(--soft)) padding-box,linear-gradient(135deg,#ffb457,var(--accent),#7c5cff) border-box}
+.grid button{border-radius:14px}
+.logo svg{background:linear-gradient(145deg,var(--brand),#6d3fd9)!important}
+main>h1{padding:6px 14px 0}@media(max-width:760px){.group{margin-left:8px;margin-right:8px}}
+.group{padding:4px 0;overflow:hidden}.group h2{font-size:14px;color:var(--muted);margin:10px 16px 4px}
+.set{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border-radius:0;padding:13px 16px;min-height:66px}.set+.set{border-top:1px solid var(--line)}.set:active{transform:none;background:var(--soft)}
+.set i{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:14px;background:var(--soft);font-style:normal;font-size:20px}.set small{display:block;color:var(--muted);font-weight:400}.set span{flex:1;min-width:0}.set.danger b{color:var(--accent)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.tabs{gap:8px;flex-wrap:nowrap}.tabs button{flex:1;min-width:0;padding:8px 4px}
+@media(max-width:760px){main{padding-left:14px;padding-right:14px}article.card{border-width:1px;border-radius:22px;overflow:hidden}main>h1{padding-left:0}.group{margin-left:0;margin-right:0}.stories,.stories+.row{padding-left:0;padding-right:0}}
+.x{min-height:28px;padding:0 9px;background:none;color:var(--muted)}.dot{position:relative}.dot::after{content:"";position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;background:#ff3b5c}
+.poster{min-height:220px;display:grid;place-items:center;text-align:center;white-space:pre-wrap;padding:24px!important;border-radius:20px;color:#fff;font-size:24px;font-weight:800}
+.bg1{background:linear-gradient(135deg,#b4235a,#a94a0b)}.bg2{background:linear-gradient(135deg,#31206b,#8a2d8f)}.bg3{background:linear-gradient(135deg,#075985,#0f6b5c)}
+.bigtext body{font-size:18px}.bigtext .muted,.bigtext .set small{font-size:15px}
+</style></head><body>
+<header class="logo top"></header>
+<header class="bar"><button data-a="go" data-v="Create" aria-label="Create post">＋</button><div class="logo"></div><button data-a="go" data-v="Alerts" aria-label="Notifications">♡</button></header>
+<div class="shell"><nav id="nav" aria-label="Main"></nav><main id="page"></main></div>
+<div id="modal"></div><div id="toast" role="status"></div>
+<script>
+const LOGO='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M15 5l10 10-4 4L11 9z"/><path d="M22 17l7 7-5 5-7-7z"/><path d="M27 28l7 7m-5-4l-5 5M10 41h29M15 35h14M9 41a12 12 0 0 1 12-12"/></svg><span>Palstasocial</span>';
+for(const e of document.querySelectorAll('.top,.bar .logo'))e.innerHTML=LOGO;
+const ICON={Home:'<path class="home" d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',Reels:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 8l6 4-6 4z"/>',Messages:'<path d="M3 5h18l-9 15-2-8zM10 12l11-7"/>',Search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>'};
+const KEY='palsta_ig_style_v2',$=s=>document.querySelector(s),own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}}};
+const blank=n=>({name:n,bio:'',website:'',location:'',pic:'',posts:[],likes:[],saved:[],follows:[],comments:[]});
+function load(){let d;try{d=JSON.parse(store.get(KEY))}catch{}d=d||{};d.users=d.users||{};d.chats=d.chats||{};d.reports=d.reports||[];d.businessRequests=d.businessRequests||[];
+for(const u in d.users)d.users[u]={...blank(u),...d.users[u]};if(!own(d.users,d.me||''))d.me=null;return d}
+let xf='all',last='',db=load(),page='Home',feed='all',chat='',tab='posts',view=null;
+const save=()=>{if(store.set(KEY,JSON.stringify(db)))return true;db=load();toast('Not saved: browser storage is full or blocked.');return false};
+const toast=t=>{$('#toast').textContent=t;clearTimeout(toast.t);toast.t=setTimeout(()=>$('#toast').textContent='',3500)};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const me=()=>db.users[db.me],name=u=>esc(db.users[u]?.name||u);
+const all=()=>Object.entries(db.users).flatMap(([u,d])=>d.posts.map(p=>({...p,u,key:u+':'+p.id}))).sort((a,b)=>b.id-a.id);
+const posts=()=>all().filter(p=>!p.story),stories=u=>all().filter(p=>p.story&&p.u===u&&Date.now()-p.id<864e5);
+const btn=(label,a,v='',c='',x='')=>`<button type="button" class="${c}" data-a="${a}" data-v="${esc(v)}" ${x}>${label}</button>`;
+const av=(u,c='')=>`<span class="av ${c}">${db.users[u]?.pic?`<img src="${esc(db.users[u].pic)}" alt="">`:esc((db.users[u]?.name||u)[0].toUpperCase())}</span>`;
+const media=(p,c='media')=>!p.media?'':p.video?`<video class="${c}" src="${esc(url(p.media))}" controls playsinline preload="metadata"></video>`:`<img class="${c}" src="${esc(url(p.media))}" alt="Post by ${name(p.u)}">`;
+const empty=t=>`<p class="muted">${t}</p>`;
+function post(p){const m=me(),liked=m.likes.includes(p.key),sv=m.saved.includes(p.key),n=Object.values(db.users).filter(d=>d.likes.includes(p.key)).length,cs=Object.values(db.users).flatMap(d=>d.comments).filter(c=>c.key===p.key).sort((a,b)=>a.id-b.id);
+return `<article class="card ${p.media?'full':''}"><div class="row head">${av(p.u)}<div class="grow">${btn(name(p.u),'user',p.u)}<div class="muted">${new Date(p.id).toLocaleDateString()}</div></div>${btn('•••','menu',p.key,'','aria-label="Post options"')}</div>${media(p)}${!p.media&&p.bg?`<p class="poster bg${+p.bg}">${esc(p.text)}</p>`:`<p>${esc(p.text)}</p>`}
+<div class="row">${btn((liked?'♥ ':'♡ ')+n,'like',p.key,liked?'on':'','aria-label="Like"')}${btn(sv?'Saved':'Save','save',p.key,sv?'on':'')}${btn('Share','share',p.key)}</div>
+${cs.map(c=>`<div><b>${name(c.u)}</b> ${esc(c.text)} ${c.u===db.me?btn('✕','uncomment',c.id,'x','aria-label="Delete comment"'):''}</div>`).join('')}<form class="inline" data-f="comment" data-v="${esc(p.key)}"><input name="t" placeholder="Add a comment" aria-label="Comment" maxlength="300" required><button>Post</button></form></article>`}
+const grid=ps=>ps.length?`<div class="grid">${ps.map(p=>btn(p.media?(p.video?`<video src="${esc(url(p.media))}#t=0.1" muted preload="metadata"></video>`:`<img src="${esc(url(p.media))}" alt="Post">`):esc(p.text.slice(0,50)),'open',p.key)).join('')}</div>`:empty('Nothing here yet.');
+const people=us=>us.map(u=>`<div class="row">${av(u)}<div class="grow">${btn(name(u),'user',u)}<div class="muted">@${esc(u)}</div></div>${u===db.me?'':btn(me().follows.includes(u)?'Following':'Follow','follow',u)}</div>`).join('')||empty('No one found.');
+function profile(u){const d=db.users[u],mineP=u===db.me,ps=posts().filter(p=>p.u===u),followers=Object.values(db.users).filter(x=>x.follows.includes(u)).length;
+return `<div class="card"><div class="row">${av(u,'big')}<div class="grow"><h1>${name(u)}</h1><div class="muted">@${esc(u)}</div></div></div><p><b>${ps.length}</b> posts · ${btn(`<b>${followers}</b> followers`,'list','followers '+u)} ${btn(`<b>${d.follows.length}</b> following`,'list','following '+u)}</p><p>${esc(d.bio||'No bio yet.')}</p>${/^https?:\/\//i.test(d.website)?`<p><a href="${esc(d.website)}" target="_blank" rel="noopener noreferrer">${esc(d.website)}</a></p>`:''}<p class="muted">${esc(d.location)}</p><div class="row">${mineP?btn('Edit profile','go','Edit','primary')+btn('Create post','go','Create'):btn(me().follows.includes(u)?'Following':'Follow','follow',u,'primary')+btn('Message','chat',u)+btn('Report','report','account '+u)}</div></div>
+${mineP?`<div class="row tabs">${[['posts','Posts'],['reels','Reels'],['liked','Liked'],['saved','Saved']].map(([k,l])=>btn(l,'tab',k,tab===k?'on':'')).join('')}</div>`:''}${grid(!mineP||tab==='posts'?ps:tab==='reels'?ps.filter(p=>p.video):posts().filter(p=>d[tab==='liked'?'likes':'saved'].includes(p.key)))}`}
+const found=q=>{const us=Object.keys(db.users).filter(u=>(u+' '+db.users[u].name).toLowerCase().includes(q)),ps=posts().filter(p=>p.text.toLowerCase().includes(q));return q?`<h2>People</h2>${people(us)}<h2>Posts</h2>${grid(ps)}`:empty('Type a name or a word from a post.')};
+const views={
+Home(){const ps=posts().filter(p=>feed==='all'||p.u===db.me||me().follows.includes(p.u)),others=Object.keys(db.users).filter(u=>u!==db.me&&!me().follows.includes(u)).slice(0,5);
+return `<div class="stories"><div class="mine-story">${btn(av(db.me),stories(db.me).length?'viewstory':'story',db.me,'','aria-label="Your story"')}${btn('+','story','','plus','aria-label="Add story"')}<span>Your story</span></div>${btn('<span class="av">＋</span>Add story','story','','add')}${[db.me,...me().follows.filter(u=>own(db.users,u))].filter(u=>stories(u).length).map(u=>btn(av(u)+name(u),'viewstory',u,u===db.me?'own':'')).join('')}</div><div class="row">${btn('For you','feed','all',feed==='all'?'on':'')}${btn('Following','feed','following',feed!=='all'?'on':'')}</div><div class="card"><h2>🔬 Today’s spark</h2><p>${spark()}</p>${btn('Answer it','spark','','primary')}</div>${ps.map(post).join('')+(ps.length?'<div class="card"><h2>You’re all caught up ✅</h2><p>That’s every post. Go enjoy your day.</p></div>':'')||`<div class="card"><h2>Your feed is waiting ✨</h2><p>Drop your first post or follow someone.</p>${btn('Create a post','go','Create','primary')}</div>`}${others.length?`<div class="card"><h2>Suggested for you</h2>${people(others)}</div>`:''}`},
+Search:()=>`<div class="card"><h1>Search</h1><input id="q" type="search" placeholder="Search people or posts" aria-label="Search"><div id="results">${found('')}</div></div>`,
+Explore(){const ps=posts(),likes=k=>Object.values(db.users).filter(d=>d.likes.includes(k)).length,tags=p=>p.text.toLowerCase().match(/#[\p{L}\p{N}_]+/gu)||[],top=[...new Set(ps.flatMap(tags))].slice(0,10);
+if(xf[0]==='#'&&!top.includes(xf))xf='all';
+const list=xf==='trending'?ps.filter(p=>likes(p.key)).sort((a,b)=>likes(b.key)-likes(a.key)):ps.filter(p=>xf==='all'||(xf==='photos'?p.media&&!p.video:xf==='videos'?p.video:xf==='text'?!p.media:tags(p).includes(xf))),chip=(k,l)=>btn(l,'xf',k,xf===k?'on':'');
+return `<h1>Explore</h1><div class="row">${chip('all','All')}${chip('trending','🔥 Trending')}${chip('photos','Photos')}${chip('videos','Videos')}${chip('text','Text')}</div><div class="row">${top.map(t=>chip(t,esc(t))).join('')||empty('Add a #hashtag to a caption to create a topic here.')}</div><div class="row">${btn('🎲 Surprise me','surprise','','primary')}</div>${grid(list)}<div class="card"><h2>People to meet</h2>${people(Object.keys(db.users).filter(u=>u!==db.me).slice(0,8))}</div>`},
+Reels:()=>`<h1>Reels</h1>${posts().filter(p=>p.video).map(post).join('')||empty('No reels yet. Create a post with a video.')}`,
+Messages(){const k=[db.me,chat].sort().join('|');return chat&&own(db.users,chat)?`<div class="card">${btn('← All chats','chat','')}<h2>${name(chat)}</h2><div class="msgs" id="msgs">${(db.chats[k]||[]).map(m=>`<div class="bubble ${m.u===db.me?'mine':''}">${esc(m.text)}</div>`).join('')}</div><div class="row">${['👋','😂','🔥','❤️','👏'].map(e=>btn(e,'quick',e)).join('')}</div><form class="inline" data-f="msg"><input name="t" placeholder="Message" aria-label="Message" required autocomplete="off"><button class="primary">Send</button></form></div>`:`<div class="card"><h1>Messages</h1>${Object.keys(db.users).filter(u=>u!==db.me).map(u=>`<div class="row">${av(u)}${btn(name(u),'chat',u,'grow')}</div>`).join('')||empty('Add a second demo account in Settings to try messages.')}</div>`},
+Alerts(){const out=[];for(const[u,d]of Object.entries(db.users))if(u!==db.me){if(d.follows.includes(db.me))out.push(`${name(u)} follows you`);d.likes.filter(k=>k.startsWith(db.me+':')).forEach(()=>out.push(`${name(u)} liked your post`));d.comments.filter(c=>c.key.startsWith(db.me+':')).forEach(c=>out.push(`${name(u)} commented: ${esc(c.text)}`))}return `<div class="card"><h1>Notifications</h1>${out.map(x=>`<p>${x}</p>`).join('')||empty('No notifications yet.')}</div>`},
+Create:()=>`<form class="card" data-f="create"><h1>Create</h1><label>Type<select name="kind" id="kind"><option value="post">Post</option><option value="reel">Reel (video)</option><option value="story">Story (24 hours)</option></select></label><label>Caption<textarea name="text" maxlength="2200" rows="4"></textarea></label><label>Text post background<select name="bg"><option value="0">Plain</option><option value="1">Sunset</option><option value="2">Galaxy</option><option value="3">Ocean</option></select></label><label>Photo or video<input type="file" name="file" accept="image/*,video/*"></label><p class="muted">Photos are resized. Videos can be up to 100 MB.</p><button class="primary">Share</button></form>`,
+Profile:()=>`<div class="row">${btn('Explore','go','Explore')}${btn('Settings','go','Settings')}</div>`+profile(db.me),
+Edit:()=>{const m=me();return `<form class="card" data-f="edit"><h1>Edit profile</h1><label>Name<input name="name" value="${esc(m.name)}" maxlength="40" required></label><label>Bio<textarea name="bio" maxlength="160">${esc(m.bio)}</textarea></label><label>Website<input name="website" type="url" value="${esc(m.website)}" placeholder="https://"></label><label>Location<input name="location" value="${esc(m.location)}" maxlength="60"></label><label>Picture<input type="file" name="file" accept="image/*"></label><div class="row"><button class="primary">Save changes</button>${btn('Cancel','go','Profile')}</div></form>`},
+Settings:()=>{const row=(i,t,d,a,v='',c='')=>btn(`<i aria-hidden="true">${i}</i><span><b>${t}</b><small>${d}</small></span><b aria-hidden="true">›</b>`,a,v,'set '+c),group=(t,h)=>`<div class="card group"><h2>${t}</h2>${h}</div>`,dark=document.documentElement.dataset.theme==='dark';
+return `<h1>Settings</h1>`+group('Your account',row('✏️','Edit profile','Name, bio and picture','go','Edit')+row('🔁','Switch account',`Signed in as @${esc(db.me)}`,'accounts')+row('🔐','Two-step preference',(me().twoStepDemo?'On':'Off')+'. Demo only, it does not protect your account','twostep'))
++group('Look and feel',row(dark?'🌙':'☀️','Appearance',dark?'Dark mode':'Light mode','theme')+row('🎨','Colour vibe',VIBES[vibe()][0],'vibe')+row('🔠','Larger text',store.get('palsta_big')?'On':'Off','textsize'))
++group('More',row('🧭','Explore','Browse all posts','go','Explore')+row('💼','Monetise','Prototype for business interest','go','Monetise')+row('📥','Export my data','Download a copy','export'))
++group('Careful zone',row('🗑️','Delete all my posts','You will be asked to confirm','clear','','danger')+row('👋','Log out','See you soon','logout','','danger'))
++`<div class="card"><h2>My reports</h2>${db.reports.filter(r=>r.by===db.me).map(r=>`<p>${esc(r.reason)}: ${esc(r.status)}</p>`).join('')||empty('No reports.')}</div>`},
+Monetise:()=>`<form class="card" data-f="lead"><h1>Monetise</h1>${empty('Prototype: no real ads, payments or earnings.')}<label>Business name<input name="business" required></label><label>Email<input name="email" type="email" required></label><label>Goal<select name="goal"><option>Brand awareness</option><option>More customers</option><option>Product launch</option></select></label><label>Budget<select name="budget"><option>Just exploring</option><option>Small</option><option>Medium</option><option>Large</option></select></label><button class="primary">Save interest</button></form><div class="card"><h2>Saved requests</h2>${db.businessRequests.map((r,i)=>`<div class="row"><span class="grow">${esc(r.business)} · ${esc(r.email)}</span>${btn('Remove','unlead',i)}</div>`).join('')||empty('None yet.')}</div>`};
+const VIBES=[['Berry pink','#ff4f9a','#c92a70'],['Grape purple','#a78bfa','#6d3fd9'],['Ocean blue','#4bb3ff','#0b6bb8'],['Lime green','#7ddc6f','#257a3e']];
+const vibe=()=>(+store.get('palsta_vibe')||0)%VIBES.length;
+function paint(){const[,a,b]=VIBES[vibe()],r=document.documentElement;r.style.setProperty('--accent',r.dataset.theme==='dark'?a:b);r.style.setProperty('--brand',b);r.classList.toggle('bigtext',!!store.get('palsta_big'))}
+const SPARKS=['Show something you learned today.','Share a tiny win.','What made you curious this week?','Post your view right now.','Teach us one thing in one line.','Show something you made.','What are you working on?'];
+const spark=()=>SPARKS[Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)%SPARKS.length];
+const blobs={};
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('palsta_media',1);r.onupgradeneeded=()=>r.result.createObjectStore('m');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+async function tx(mode,fn){const d=await idb();return new Promise((ok,no)=>{const t=d.transaction('m',mode),r=fn(t.objectStore('m'));t.oncomplete=()=>ok(r.result);t.onabort=t.onerror=()=>no(Error('Could not store the video in this browser.'))})}
+const url=m=>m.startsWith('idb:')?blobs[m]||'':m;
+const drop=m=>{if(m?.startsWith('idb:'))tx('readwrite',o=>o.delete(m)).catch(()=>{})};
+async function loadMedia(){for(const p of all().filter(p=>p.media.startsWith('idb:'))){try{const b=await tx('readonly',o=>o.get(p.media));if(b)blobs[p.media]=URL.createObjectURL(b)}catch{}}if(me()){draw();openHash()}}
+const NAV=[['Home','⌂'],['Search','⌕'],['Explore','▦'],['Reels','▶'],['Create','＋'],['Messages','✉'],['Alerts','♡'],['Profile','◉'],['Settings','⚙']];
+function draw(){document.body.classList.toggle('auth',!me());
+if(!me()){$('#page').innerHTML=`<form class="card" data-f="login"><p class="logo">${LOGO}</p><label>Username<input name="u" required pattern="[A-Za-z0-9_.]{3,20}" title="3–20 letters, numbers, dots or underscores"></label><label>Display name<input name="n" maxlength="40"></label><button class="primary">Log in or sign up</button>${empty('Local demo: no passwords or online sync.')}</form>`;return}
+$('#nav').innerHTML=`<p class="logo">${LOGO}</p>`+NAV.map(([p,i])=>btn(`<b>${i}</b><span>${p}</span>`,'go',p,'side'+(p===page?' on':''),`aria-label="${p}"`)).join('')+['Home','Reels','Messages','Search','Profile'].map(p=>btn(ICON[p]?`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[p]}</svg>`:av(db.me),'go',p,'pill'+(p===page?' on':''),`aria-label="${p}"`)).join('');
+const news=Object.entries(db.users).filter(([u])=>u!==db.me).reduce((n,[u,d])=>n+d.follows.includes(db.me)+d.likes.filter(k=>k.startsWith(db.me+':')).length+d.comments.filter(c=>c.key.startsWith(db.me+':')).length,0);
+if(page==='Alerts'&&me().seen!==news){me().seen=news;save()}
+for(const b of document.querySelectorAll('[data-v=Alerts]'))b.classList.toggle('dot',news>(me().seen||0));
+$('#page').innerHTML=views[page]();const box=$('[data-f=create] [name=text]');if(box)box.value=store.get(draft())||'';const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight}
+const modal=(title,body)=>{$('#modal').innerHTML=`<div class="modal"><div class="card" role="dialog" aria-modal="true" aria-label="${title}"><div class="row"><h2 class="grow">${title}</h2>${btn('✕','close','','','aria-label="Close"')}</div>${body}</div></div>`;$('#modal button').focus()};
+const close=()=>{view=null;$('#modal').innerHTML=''};
+function open(k){const p=all().find(x=>x.key===k);if(!p)return toast('That post is not saved in this browser.');view=k;modal('Post',post(p))}
+function refresh(){draw();if(view){if(all().some(p=>p.key===view))open(view);else close()}}
+const toggle=(a,v)=>a.includes(v)?a.filter(x=>x!==v):[...a,v];
+function purge(keys){const gone=me().posts.filter(p=>keys.includes(db.me+':'+p.id)).map(p=>p.media);me().posts=me().posts.filter(p=>!keys.includes(db.me+':'+p.id));for(const d of Object.values(db.users)){for(const f of['likes','saved'])d[f]=d[f].filter(k=>!keys.includes(k));d.comments=d.comments.filter(c=>!keys.includes(c.key))}return gone}
+const acts={
+go:v=>{close();page=v;chat='';tab='posts';draw();scrollTo(0,0)},feed:v=>{feed=v;draw()},tab:v=>{tab=v;draw()},close,open,
+spark:()=>{acts.go('Create');$('[name=text]').value=spark()+'\n'},
+xf:v=>{xf=v;draw()},
+surprise:()=>{let ps=posts();if(!ps.length)return toast('Create a post first.');if(ps.length>1)ps=ps.filter(p=>p.key!==last);last=ps[Math.random()*ps.length|0].key;open(last)},
+list:v=>{const i=v.indexOf(' '),k=v.slice(0,i),u=v.slice(i+1);close();modal(k==='followers'?'Followers':'Following',people(k==='followers'?Object.keys(db.users).filter(x=>db.users[x].follows.includes(u)):db.users[u].follows.filter(x=>own(db.users,x))))},
+quick:t=>forms.msg({t}),
+textsize:()=>{store.set('palsta_big',store.get('palsta_big')?'':'1');paint();draw()},
+story:()=>{acts.go('Create');$('#kind').value='story'},
+viewstory:u=>modal('Story',stories(u).map(p=>media(p)+`<p>${esc(p.text)}</p>`).join('')),
+user:u=>{close();if(u===db.me)return acts.go('Profile');modal('Profile',profile(u))},
+like:v=>{me().likes=toggle(me().likes,v);save();refresh()},save:v=>{me().saved=toggle(me().saved,v);save();refresh()},
+follow:v=>{me().follows=toggle(me().follows,v);save();const inModal=$('#modal [role=dialog]')?.ariaLabel==='Profile';draw();if(inModal)modal('Profile',profile(v));else if(view)open(view)},
+chat:v=>{close();chat=v;page='Messages';draw()},
+menu:k=>{const u=k.split(':')[0];close();modal('Post options',`<div class="row">${btn('Copy text','copytext',k)}${u===db.me?btn('Edit caption','recaption',k)+btn('Delete post','delete',k):btn('Report post','report','post '+k)+btn('Report account','report','account '+u)}</div>`)},
+uncomment:id=>{me().comments=me().comments.filter(c=>c.id!==+id);save();refresh()},
+recaption:k=>{const p=all().find(x=>x.key===k);if(!p)return;modal('Edit caption',`<form data-f="caption" data-v="${esc(k)}"><textarea name="text" rows="4" maxlength="2200" aria-label="Caption">${esc(p.text)}</textarea><button class="primary">Save changes</button></form>`)},
+delete:k=>modal('Delete this post?',btn('Delete post','confirmdelete',k,'primary')),
+confirmdelete:k=>{const g=purge([k]);if(save())g.forEach(drop);close();draw()},
+clear:()=>modal('Delete all your posts?',btn('Delete all','confirmclear','','primary')),
+confirmclear:()=>{const g=purge(me().posts.map(p=>db.me+':'+p.id));if(save())g.forEach(drop);close();draw()},
+report:v=>{close();modal('Report',`<form data-f="report" data-v="${esc(v)}"><select name="reason" aria-label="Reason"><option>Spam or misleading</option><option>Harassment or bullying</option><option>Harmful content</option><option>Impersonation</option><option>Other</option></select><textarea name="detail" maxlength="500" placeholder="Details (optional)"></textarea><button class="primary">Submit report</button></form>`)},
+share:k=>{const link=location.href.split('#')[0]+'#'+encodeURIComponent(k);close();modal('Share post',`<input id="link" readonly value="${esc(link)}" aria-label="Post link">${btn('Copy link','copy',link,'primary')}${empty('This demo stores posts locally, so the link only works in this browser.')}`)},
+copy:async v=>{try{await navigator.clipboard.writeText(v);toast('Copied')}catch{$('#link')?.select();toast('Copy failed. Select the text and copy it.')}},
+copytext:k=>acts.copy(all().find(p=>p.key===k)?.text||''),
+vibe:()=>{store.set('palsta_vibe',(vibe()+1)%VIBES.length);paint();draw()},
+theme:()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;store.set('palsta_theme',t);paint();draw()},
+twostep:()=>{me().twoStepDemo=!me().twoStepDemo;save();draw()},
+accounts:()=>modal('Switch account',Object.keys(db.users).map(u=>`<div class="row">${av(u)}<span class="grow">${name(u)}</span>${btn(u===db.me?'Current':'Switch','account',u)}</div>`).join('')+btn('Add account','logout','','primary')),
+account:u=>{db.me=u;save();acts.go('Home')},logout:()=>{db.me=null;save();close();page='Home';chat='';draw()},
+unlead:i=>{db.businessRequests.splice(+i,1);save();draw()},
+export:()=>{const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify({user:me()},null,2)],{type:'application/json'}));a.href=url;a.download='palsta-data.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}};
+const read=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
+async function toData(f,max=1080){if(f.type.startsWith('video/')){if(f.size>100*1048576)throw Error('Choose a video of 100 MB or less.');const id='idb:'+Date.now();await tx('readwrite',o=>o.put(f,id));blobs[id]=URL.createObjectURL(f);return id}
+if(!f.type.startsWith('image/'))throw Error('Choose a photo or video.');const img=new Image();img.src=await read(f);await img.decode().catch(()=>{throw Error('That image could not be opened.')});
+const s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)}
+const forms={
+caption(d,k){const p=me().posts.find(x=>db.me+':'+x.id===k);if(!p)return;const t=d.text.trim();if(!t&&!p.media)return toast('A text post needs a caption.');p.text=t;if(save()){close();draw();toast('Saved')}},
+login(d){const u=d.u.trim().toLowerCase(),n=d.n.trim();if(['__proto__','constructor','prototype'].includes(u))return toast('Choose another username.');if(!own(db.users,u))db.users[u]=blank(n||u);else if(n)db.users[u].name=n;db.me=u;if(save()){draw();openHash()}},
+comment(d,k){const t=d.t.trim();if(!t)return;me().comments.push({key:k,text:t,u:db.me,id:Date.now()});save();refresh()},
+msg(d){const t=d.t.trim();if(!t)return;(db.chats[[db.me,chat].sort().join('|')]||=[]).push({u:db.me,text:t,id:Date.now()});save();draw();$('[data-f=msg] input')?.focus()},
+async create(d){const f=d.file,text=d.text.trim(),has=f&&f.size;if(!text&&!has)return toast('Add a caption or a file.');if(d.kind==='reel'&&!(has&&f.type.startsWith('video/')))return toast('A reel needs a video.');
+const data=has?await toData(f):'';me().posts.push({id:Date.now(),text,media:data,video:!!has&&f.type.startsWith('video/'),story:d.kind==='story',bg:+d.bg});if(save()){store.set(draft(),'');acts.go('Home');toast('Shared')}},
+async edit(d){if(d.website&&!/^https?:\/\//i.test(d.website))return toast('Website must start with http:// or https://');const pic=d.file?.size?await toData(d.file,320):null;Object.assign(me(),{name:d.name.trim()||db.me,bio:d.bio.trim(),website:d.website.trim(),location:d.location.trim()});if(pic)me().pic=pic;if(save())acts.go('Profile')},
+report(d,v){const i=v.indexOf(' ');db.reports.push({id:Date.now(),by:db.me,target:v.slice(0,i),subject:v.slice(i+1),reason:d.reason,detail:d.detail.trim(),status:'Saved locally'});if(save()){close();toast('Report saved here. No moderator receives it.')}},
+lead(d){db.businessRequests.push({...d,createdAt:Date.now()});if(save()){draw();toast('Saved on this device. Nothing was sent.')}}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)acts[b.dataset.a](b.dataset.v);else if(e.target.classList.contains('modal'))close()});
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,s=f.querySelector('button:not([type=button])');if(s.disabled)return;s.disabled=true;try{await forms[f.dataset.f](Object.fromEntries(new FormData(f)),f.dataset.v)}catch(x){toast(x.message)}finally{s.disabled=false}});
+document.addEventListener('input',e=>{if(e.target.id==='q')$('#results').innerHTML=found(e.target.value.trim().toLowerCase())});
+document.addEventListener('dblclick',e=>{const k=e.target.closest('img.media')&&e.target.closest('article')?.querySelector('[data-a=like]')?.dataset.v;if(k&&!me().likes.includes(k)){acts.like(k);toast('Liked ♥')}});
+const draft=()=>'palsta_draft_'+db.me;
+document.addEventListener('input',e=>{if(e.target.matches('[data-f=create] [name=text]'))store.set(draft(),e.target.value)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+function openHash(){if(me()&&location.hash.length>1){try{open(decodeURIComponent(location.hash.slice(1)))}catch{toast('That link is not valid.')}}}
+addEventListener('hashchange',openHash);
+document.documentElement.dataset.theme=store.get('palsta_theme')==='light'?'light':'dark';paint();draw();loadMedia();
+</script></body></html>
