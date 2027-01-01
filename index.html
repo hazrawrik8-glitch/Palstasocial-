@@ -433,9 +433,9 @@ table.tb{width:100%;border-collapse:collapse;font-size:13.5px}
    ===================================================================== */
 const SRV=!!window.SERVER_CFG; // true when the app runs on the Palstasocial server (real app)
 const CONFIG={
-  upi:'hazrawrik8@okaxis',        // main UPI ID (used for "another UPI app")
-  upiGpay:'hazrawrik8@okaxis',    // Google Pay button pays this UPI ID
-  upiPhonePe:'6289225094-3@ibl',  // PhonePe button pays this UPI ID
+  upi:'',
+  upiGpay:'',
+  upiPhonePe:''
   payeeName:'Palstasocial.in',// name shown in PhonePe / Google Pay when people pay you
   rate:85,                // ₹ per $1 used for showing rupee amounts (fixed estimate, not live)
   ownerPinHash:'1743a940bb4eaccf', // ← scrambled owner password (not the real number). Owner login unlocks with your password.
@@ -2946,10 +2946,7 @@ function upiLink(scheme,p){ // opens PhonePe / Google Pay with the amount filled
   if(isIOS&&scheme==='phonepe')return 'phonepe://pay?'+q;
   if(isIOS&&scheme==='gpay')return 'gpay://upi/pay?'+q;
   return 'upi://pay?'+q}
-function upiBackup(p){const g=upiId('gpay'),ph=upiId('phonepe');
-  return `<div class="note" style="margin-top:10px"><b>Can't scan?</b> Copy a UPI ID, open PhonePe or Google Pay yourself, and pay <b>₹${p.inr.toLocaleString('en-IN')}</b> to <b>${esc(CONFIG.payeeName)}</b>.
-  <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn btn-g btn-sm" data-a="copyUpi" data-v="${esc(g)}">📋 Google Pay ID</button>${ph&&ph!==g?`<button class="btn btn-g btn-sm" data-a="copyUpi" data-v="${esc(ph)}">📋 PhonePe ID</button>`:''}</div>
-</div>`}
+function upiBackup(p){return ''}
 const INTL_KINDS=['plan','boost'];
 let payRegion=null;
 const guessRegion=()=>{try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';return /Calcutta|Kolkata/.test(z)?'in':'intl'}catch{return 'in'}};
@@ -3349,7 +3346,7 @@ views.Owner=()=>{
    <div class="kpi"><div class="kl">⭐ Subscriptions</div><div class="kv">${usd(P.subs)}</div></div><div class="kpi"><div class="kl">🚀 Boosts</div><div class="kv">${usd(P.boosts)}</div></div>
    <div class="kpi"><div class="kl">📣 Ads</div><div class="kv">${usd(P.ads)}</div><div class="muted small">${num(db.ads.views)} views · ${num(db.ads.clicks)} clicks</div></div></div>
   <div class="card"><h3>Unverified payments · UPI & Cashfree (${P.pending.length})</h3>${P.pending.length?P.pending.map(e=>`<div class="li"><div class="grow"><b style="font-size:14px">${e.gw==='cashfree'?'🌍 $'+(e.usd/100).toFixed(2)+' (₹'+e.inr+')':'₹'+e.inr} · ${esc(e.title)}</b><div class="muted small">@${esc(e.u)} · ${ago(e.t)} · ${e.gw==='cashfree'?'Cashfree':'UPI'} ref <b>${esc(e.ref)}</b></div></div><button class="btn btn-sm" style="background:var(--ok,#10b981);color:#fff" data-a="verify" data-v="${e.id}|paid" aria-label="Confirm">✔</button><button class="btn btn-sm" style="background:var(--bad);color:#fff" data-a="verify" data-v="${e.id}|rejected" aria-label="Reject">✕</button></div>`).join(''):'<p class="muted small">Nothing waiting. Check each reference in PhonePe, Google Pay or your Cashfree dashboard before you tap ✔.</p>'}</div>
-  <div class="card"><h3>🏦 How money reaches your bank</h3><div class="flow"><div><span>1</span>A user pays in the app with PhonePe, Google Pay or any UPI app</div><div><span>2</span>The money goes straight to your UPI ID (${esc(CONFIG.upi||'not set yet')})</div><div><span>3</span>UPI credits the bank account linked to that UPI ID</div><div><span>4</span>You check the reference in PhonePe or Google Pay and tap ✔ here</div><div><span>5</span>All the money stays with you — Palstasocial never pays out to users</div></div></div>
+  <div class="card"><h3>🏦 How money reaches your bank</h3><div class="flow"><div><span>1</span>A user pays in the app with PhonePe, Google Pay or any UPI app</div><div><span>2</span>The money goes straight to the configured payment account</div><div><span>3</span>UPI credits the bank account linked to that UPI ID</div><div><span>4</span>You check the reference in PhonePe or Google Pay and tap ✔ here</div><div><span>5</span>All the money stays with you — Palstasocial never pays out to users</div></div></div>
   <div class="card"><h3>📈 Revenue projection</h3><p class="muted small">Assumes 2% of users pay $3/month, ads earn $0.05 per user, and 0.5% of users buy a 3-day boost each month. These are guesses, not results.</p>
    <table class="tb"><tr><th>Users</th><th class="r">Subs</th><th class="r">Ads</th><th class="r">Boosts</th><th class="r">Per month</th></tr>${[1000,10000,100000].map(n=>{const p=proj(n);return `<tr><td><b>${fmt(n)}</b></td><td class="r">${usdK(p.subs)}</td><td class="r">${usdK(p.ads)}</td><td class="r">${usdK(p.boost)}</td><td class="r"><b>${usdK(p.t)}</b><div class="muted small">${inrK(p.t)}</div></td></tr>`}).join('')}</table></div>
   <div class="card"><h3>Recent transactions</h3>${db.ledger.length?db.ledger.slice(0,12).map(e=>`<div class="li"><div class="grow"><b style="font-size:14px">${esc(e.title)}</b><div class="muted small">@${esc(e.u)}${e.to?' → @'+esc(e.to):''} · ${ago(e.t)}${e.demo?' · demo':''}</div></div><div class="center"><b>${usd(e.usd)}</b><div class="muted small">₹${e.inr}</div>${statusBadge(e)}</div></div>`).join(''):'<p class="muted">No transactions yet.</p>'}</div>
